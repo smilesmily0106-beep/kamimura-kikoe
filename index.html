@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>きこえの家族チェック | ソナレア補聴器</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16343A;
+  --teal:#1E6E6B;
+  --teal-deep:#14504E;
+  --bg:#F2F7F6;
+  --card:#FFFFFF;
+  --amber:#EFA63C;
+  --coral:#D96A5B;
+  --right-red:#C94F43;
+  --left-blue:#3A6FB0;
+  --line:#D8E4E2;
+  --ok:#2E8B6E;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:18px;}
+body{
+  font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px;}
+h1,h2,.disp{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;}
+
+/* ヘッダー */
+header{text-align:center;padding:8px 0 4px;}
+.brand{
+  font-family:"Zen Maru Gothic",sans-serif;
+  font-weight:700;font-size:.85rem;color:var(--teal);
+  letter-spacing:.14em;
+}
+h1{font-size:1.5rem;font-weight:900;color:var(--teal-deep);letter-spacing:.04em;margin-top:2px;}
+.tagline{font-size:.85rem;color:#5A7370;margin-top:2px;}
+
+/* カード */
+.card{
+  background:var(--card);
+  border-radius:20px;
+  padding:24px 20px;
+  margin-top:18px;
+  box-shadow:0 2px 14px rgba(20,80,78,.08);
+}
+.card h2{font-size:1.15rem;font-weight:700;color:var(--teal-deep);margin-bottom:12px;}
+.card p{margin-bottom:10px;}
+.small{font-size:.85rem;color:#5A7370;}
+
+/* 役割の説明 */
+.roles{display:flex;gap:10px;margin:12px 0 4px;}
+.role{
+  flex:1;background:#F2F7F6;border-radius:14px;padding:12px 10px;text-align:center;
+}
+.role .role-icon{font-size:1.7rem;line-height:1.2;}
+.role .role-name{
+  font-family:"Zen Maru Gothic",sans-serif;font-weight:700;
+  font-size:.95rem;color:var(--teal-deep);margin-top:2px;
+}
+.role .role-desc{font-size:.78rem;color:#5A7370;line-height:1.5;margin-top:2px;}
+
+/* 注意書き */
+.notice{
+  background:#FFF6E8;
+  border:1.5px solid #F0D9AE;
+  border-radius:14px;
+  padding:14px 16px;
+  font-size:.88rem;
+  margin-top:14px;
+}
+.notice strong{color:#9A6B1F;}
+
+/* ボタン */
+.btn{
+  display:block;width:100%;
+  border:none;border-radius:16px;
+  font-family:"Zen Maru Gothic",sans-serif;
+  font-size:1.2rem;font-weight:700;
+  padding:18px 16px;
+  cursor:pointer;
+  transition:transform .08s ease, box-shadow .08s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.98);}
+.btn-main{background:var(--teal);color:#fff;box-shadow:0 4px 0 var(--teal-deep);margin-top:16px;}
+.btn-sub{background:#fff;color:var(--teal-deep);border:2px solid var(--teal);margin-top:12px;}
+.btn-amber{background:var(--amber);color:#5C3D07;box-shadow:0 4px 0 #C9862A;margin-top:16px;}
+.btn-ghost{
+  background:none;color:#7A908D;border:2px dashed #B9CCC9;
+  font-size:1rem;padding:12px;margin-top:12px;
+}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none;}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px;}
+
+/* 画面切り替え */
+.screen{display:none;}
+.screen.active{display:block;animation:fadein .35s ease;}
+@keyframes fadein{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* チェックリスト */
+.check-list{list-style:none;margin:8px 0 4px;}
+.check-list li{
+  padding:8px 0 8px 34px;position:relative;font-size:.95rem;
+}
+.check-list li::before{
+  content:"✓";position:absolute;left:4px;top:8px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--teal);color:#fff;
+  font-size:.8rem;line-height:22px;text-align:center;font-weight:700;
+}
+.num-list{list-style:none;margin:8px 0 4px;counter-reset:steps;}
+.num-list li{
+  padding:9px 0 9px 38px;position:relative;font-size:.95rem;
+  counter-increment:steps;
+}
+.num-list li::before{
+  content:counter(steps);position:absolute;left:4px;top:9px;
+  width:26px;height:26px;border-radius:50%;
+  background:var(--amber);color:#5C3D07;
+  font-family:"Zen Maru Gothic",sans-serif;
+  font-size:.95rem;line-height:26px;text-align:center;font-weight:900;
+}
+
+/* 進捗バー */
+.progress{
+  height:10px;background:var(--line);border-radius:99px;margin:14px 0 4px;overflow:hidden;
+}
+.progress > div{
+  height:100%;background:linear-gradient(90deg,var(--teal),#3FA39A);
+  width:0%;border-radius:99px;transition:width .4s ease;
+}
+.step-label{font-size:.85rem;color:#5A7370;text-align:center;}
+
+/* テスト画面:波紋シグネチャ */
+.test-stage{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  height:250px;margin:10px 0 0;
+}
+.ripple-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.ripple{
+  position:absolute;width:110px;height:110px;border-radius:50%;
+  border:3px solid var(--teal);opacity:0;
+}
+.playing .ripple{animation:ripple 2.4s ease-out infinite;}
+.playing .ripple:nth-child(2){animation-delay:.8s;}
+.playing .ripple:nth-child(3){animation-delay:1.6s;}
+@keyframes ripple{
+  0%{transform:scale(1);opacity:.55;}
+  100%{transform:scale(2.6);opacity:0;}
+}
+@media (prefers-reduced-motion: reduce){
+  .playing .ripple{animation:none;opacity:.25;transform:scale(1.6);}
+  .screen.active{animation:none;}
+}
+.hear-btn{
+  position:relative;z-index:2;
+  width:185px;height:185px;border-radius:50%;
+  border:none;cursor:pointer;
+  background:radial-gradient(circle at 32% 28%, #2A8B85, var(--teal) 65%);
+  color:#fff;
+  font-family:"Zen Maru Gothic",sans-serif;
+  font-size:1.45rem;font-weight:900;letter-spacing:.06em;
+  box-shadow:0 6px 0 var(--teal-deep), 0 10px 24px rgba(20,80,78,.35);
+  -webkit-tap-highlight-color:transparent;
+}
+.hear-btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--teal-deep);}
+.hear-btn:disabled{filter:grayscale(.5);opacity:.55;box-shadow:0 6px 0 #6b7d7b;}
+.hear-btn:focus-visible{outline:4px solid var(--amber);outline-offset:4px;}
+.ear-badge{
+  display:inline-block;border-radius:99px;padding:4px 18px;
+  font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:1.05rem;color:#fff;
+}
+.ear-right{background:var(--right-red);}
+.ear-left{background:var(--left-blue);}
+.ear-both{background:var(--teal);}
+.test-info{text-align:center;}
+.test-msg{text-align:center;font-size:.98rem;min-height:3.2em;margin-top:8px;font-weight:500;}
+
+/* 音量調整 */
+.vol-visual{
+  display:flex;justify-content:center;align-items:flex-end;gap:6px;height:64px;margin:14px 0;
+}
+.vol-bar{width:12px;border-radius:6px;background:var(--line);}
+.vol-visual.on .vol-bar{background:var(--teal);animation:volbeat 1s ease-in-out infinite;}
+.vol-bar:nth-child(1){height:22px;animation-delay:0s;}
+.vol-bar:nth-child(2){height:38px;animation-delay:.15s;}
+.vol-bar:nth-child(3){height:56px;animation-delay:.3s;}
+.vol-bar:nth-child(4){height:38px;animation-delay:.45s;}
+.vol-bar:nth-child(5){height:22px;animation-delay:.6s;}
+@keyframes volbeat{0%,100%{transform:scaleY(.7);}50%{transform:scaleY(1.1);}}
+@media (prefers-reduced-motion: reduce){.vol-visual.on .vol-bar{animation:none;}}
+
+/* 質問票 */
+.q-number{
+  font-family:"Zen Maru Gothic",sans-serif;
+  font-size:.85rem;font-weight:700;color:var(--teal);
+  letter-spacing:.1em;text-align:center;margin-bottom:4px;
+}
+.q-text{
+  font-size:1.12rem;font-weight:700;text-align:center;
+  min-height:4.6em;display:flex;align-items:center;justify-content:center;
+  margin-bottom:8px;
+}
+.q-answers .btn{margin-top:12px;font-size:1.1rem;}
+.q-ans-often{background:#FAE4DF;color:#8C3327;border:2px solid var(--coral);}
+.q-ans-some{background:#FBF1DC;color:#7A5410;border:2px solid var(--amber);}
+.q-ans-no{background:#E4F2EC;color:#1C5E48;border:2px solid var(--ok);}
+
+/* 結果 */
+.result-headline{
+  text-align:center;font-family:"Zen Maru Gothic",sans-serif;
+  font-size:1.3rem;font-weight:900;margin:6px 0 4px;
+}
+.result-headline.ok{color:var(--ok);}
+.result-headline.mid{color:#B27A16;}
+.result-headline.ng{color:var(--coral);}
+.result-sub{text-align:center;font-size:.95rem;margin-bottom:10px;}
+.section-tag{
+  display:inline-block;font-family:"Zen Maru Gothic",sans-serif;
+  font-size:.8rem;font-weight:700;color:#fff;background:var(--teal);
+  border-radius:99px;padding:2px 14px;margin-bottom:8px;letter-spacing:.08em;
+}
+.pattern-list{list-style:none;margin-top:10px;}
+.pattern-list li{
+  position:relative;padding:8px 0 8px 30px;font-size:.95rem;border-top:1px dashed var(--line);
+}
+.pattern-list li:first-child{border-top:none;}
+.pattern-list li::before{
+  content:"";position:absolute;left:6px;top:16px;
+  width:10px;height:10px;border-radius:50%;background:var(--amber);
+}
+.pattern-list li.p-ok::before{background:var(--ok);}
+.pattern-list li.p-ng::before{background:var(--coral);}
+.quest-score{
+  text-align:center;font-family:"Zen Maru Gothic",sans-serif;
+  font-size:1rem;font-weight:700;margin:6px 0 4px;
+}
+.quest-score b{font-size:1.8rem;}
+.chart-box{overflow-x:auto;margin-top:6px;}
+.legend{display:flex;gap:18px;justify-content:center;font-size:.85rem;margin-top:6px;flex-wrap:wrap;}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.dot-r{color:var(--right-red);font-weight:900;}
+.dot-l{color:var(--left-blue);font-weight:900;}
+.dot-b{color:var(--teal);font-weight:900;}
+.cta{
+  background:linear-gradient(135deg,#1E6E6B,#2A8B85);
+  color:#fff;border-radius:20px;padding:22px 20px;margin-top:18px;
+}
+.cta h2{color:#fff;font-size:1.1rem;margin-bottom:8px;}
+.cta p{font-size:.92rem;}
+.cta .btn-amber{margin-top:14px;}
+.cta a{color:#FFE3AE;}
+footer{text-align:center;font-size:.75rem;color:#7A908D;margin-top:28px;line-height:1.9;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">SONAREA × かみむら耳鼻咽喉科</div>
+  <h1>きこえの家族チェック</h1>
+  <div class="tagline">ご家族が操作して、大切な方のきこえを確認するチェックです</div>
+</header>
+
+<!-- ===== 画面1:トップ ===== -->
+<section class="screen active" id="scr-home">
+  <div class="card">
+    <h2>ご家族の手で、約7分でできる きこえのチェック</h2>
+    <div class="roles">
+      <div class="role">
+        <div class="role-icon">📱</div>
+        <div class="role-name">操作する人</div>
+        <div class="role-desc">聞こえに問題のないご家族。スマホを持ち、ボタンを押します</div>
+      </div>
+      <div class="role">
+        <div class="role-icon">👂</div>
+        <div class="role-name">チェックを受ける人</div>
+        <div class="role-desc">きこえが気になるご本人。音が聞こえたら合図します</div>
+      </div>
+    </div>
+    <p style="margin-top:12px;">チェックは2つのステップからできています。</p>
+    <ul class="check-list">
+      <li><strong>音のチェック</strong>:小さな音からだんだん大きくなる「ピッピッ」という音を流します。ご本人が音に気づいて合図したら、ご家族がボタンを押します(250〜8000Hzの6つの高さ)</li>
+      <li><strong>生活のきこえチェック</strong>:ふだんのご本人の様子について、ご家族が8つの質問に答えます(ご本人と一緒に答えてもかまいません)</li>
+    </ul>
+    <p class="small" style="margin-top:8px;">静かな場所で行ってください。イヤホン・ヘッドホンがあると左右の耳を別々にチェックできます。スマホがマナーモード(消音)だと音が出ない場合があります。</p>
+    <div class="notice">
+      <strong>ご注意:</strong>このチェックは医療機器による聴力検査ではなく、結果はあくまで目安です。音のチェックは、お使いの端末・イヤホン・音量設定によって結果が変わります。きこえが気になる場合は、耳鼻咽喉科での検査をおすすめします。チェック結果がこの端末の外に送信・保存されることはありません。
+    </div>
+    <button class="btn btn-main" id="btn-start">チェックをはじめる</button>
+  </div>
+</section>
+
+<!-- ===== 画面2:イヤホン選択 ===== -->
+<section class="screen" id="scr-mode">
+  <div class="card">
+    <h2>イヤホン・ヘッドホンを使いますか?</h2>
+    <p class="small">イヤホンを使うと右耳・左耳を別々に調べられ、左右の差もわかります。スピーカーの場合は両耳まとめてのチェックになります。</p>
+    <button class="btn btn-main" data-mode="lr">イヤホンを使う(左右別々)</button>
+    <button class="btn btn-sub" data-mode="both">スピーカーで行う(両耳まとめて)</button>
+  </div>
+</section>
+
+<!-- ===== 画面3:音量調整(ご家族の耳で) ===== -->
+<section class="screen" id="scr-volume">
+  <div class="card">
+    <h2>音量の調整(操作するご家族の耳で行います)</h2>
+    <p>まず、<strong>聞こえに問題のないご家族ご自身が</strong>、これから使うイヤホン(またはスピーカー)で音を聞いてください。真ん中の高さの音(1000Hz)が鳴ります。</p>
+    <p>端末の音量ボタンで、<strong>「小さめだけれど、はっきり聞こえる」</strong>くらいの大きさに調整してください。ご家族の耳が、このチェックの「基準」になります。</p>
+    <div class="vol-visual" id="vol-visual">
+      <div class="vol-bar"></div><div class="vol-bar"></div><div class="vol-bar"></div><div class="vol-bar"></div><div class="vol-bar"></div>
+    </div>
+    <button class="btn btn-sub" id="btn-vol-toggle">🔊 調整用の音を鳴らす</button>
+    <button class="btn btn-main" id="btn-vol-done">調整できた。準備にすすむ</button>
+    <p class="small" style="margin-top:10px;">※このあとチェックが終わるまで、端末の音量は変えないでください。</p>
+  </div>
+</section>
+
+<!-- ===== 画面4:準備 ===== -->
+<section class="screen" id="scr-prep">
+  <div class="card">
+    <h2>チェックを受ける方の準備</h2>
+    <ol class="num-list">
+      <li>イヤホンの場合:音量調整に使ったイヤホンを、<strong>ご本人につけてもらいます</strong>。スピーカーの場合:ご本人にスピーカーの正面(1メートルほど)に座ってもらいます</li>
+      <li>ご本人にこう伝えてください:<strong>「ピッピッという音が聞こえたら、すぐに手を挙げて教えてね」</strong></li>
+      <li>スマホの画面は<strong>ご本人に見せないでください</strong>(音が鳴るタイミングがわかってしまうため)</li>
+      <li>ご本人が手を挙げたら、ご家族がすぐに「聞こえた!」ボタンを押します</li>
+    </ol>
+    <button class="btn btn-main" id="btn-prep-done">準備ができた。チェックをはじめる</button>
+  </div>
+</section>
+
+<!-- ===== 画面5:音のチェック ===== -->
+<section class="screen" id="scr-test">
+  <div class="card">
+    <div class="test-info">
+      <span class="ear-badge ear-both" id="ear-badge">両耳</span>
+      <div class="progress"><div id="prog-bar"></div></div>
+      <div class="step-label" id="step-label">1 / 12</div>
+    </div>
+    <div class="test-stage" id="test-stage">
+      <div class="ripple-wrap">
+        <div class="ripple"></div><div class="ripple"></div><div class="ripple"></div>
+      </div>
+      <button class="hear-btn" id="btn-heard" disabled>聞こえた!</button>
+    </div>
+    <button class="btn btn-ghost" id="btn-nothear" disabled>聞こえていないようなので、つぎの音へ</button>
+    <p class="test-msg" id="test-msg">準備ができたら音が始まります…</p>
+  </div>
+</section>
+
+<!-- ===== 画面6:質問票 ===== -->
+<section class="screen" id="scr-quest">
+  <div class="card">
+    <h2 style="text-align:center;">生活のきこえチェック</h2>
+    <p class="small" style="text-align:center;">ふだんのご本人の様子を思い出しながら、ご家族が答えてください。ご本人と一緒に答えてもかまいません。</p>
+    <div class="progress"><div id="q-prog-bar"></div></div>
+    <div class="q-number" id="q-number">質問 1 / 8</div>
+    <div class="q-text" id="q-text"></div>
+    <div class="q-answers">
+      <button class="btn q-ans-often" data-score="2">よくある</button>
+      <button class="btn q-ans-some" data-score="1">ときどきある</button>
+      <button class="btn q-ans-no" data-score="0">ほとんどない</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 画面7:結果 ===== -->
+<section class="screen" id="scr-result">
+  <div class="card">
+    <div class="result-headline" id="res-headline"></div>
+    <p class="result-sub" id="res-sub"></p>
+  </div>
+
+  <div class="card">
+    <span class="section-tag">音のチェック</span>
+    <div class="chart-box" id="chart-box"></div>
+    <div class="legend" id="chart-legend"></div>
+    <ul class="pattern-list" id="pattern-list"></ul>
+    <p class="small" style="margin-top:10px;">※音のチェックは端末・イヤホン・音量設定の影響を受けます。「どの高さの音が聞こえにくいか」「左右の差」といった傾向の目安としてご覧ください。</p>
+  </div>
+
+  <div class="card">
+    <span class="section-tag">生活のきこえチェック</span>
+    <div class="quest-score" id="quest-score"></div>
+    <p id="quest-comment" style="font-size:.95rem;"></p>
+    <p class="small">※こちらはふだんの生活でのご様子にもとづくチェックで、端末や音量設定の影響を受けません。</p>
+  </div>
+
+  <div class="cta">
+    <h2>ご家族のきこえのこと、お気軽にご相談ください</h2>
+    <p>かみむら耳鼻咽喉科では正式な聴力検査を、ソナレア補聴器(大牟田市)では補聴器の無料相談・試聴を行っています。ご家族おそろいでのご来店も歓迎です。「まだ補聴器は早いかな?」という段階のご相談も大歓迎です。</p>
+    <button class="btn btn-amber" onclick="location.href='https://sonarea.jp'">ソナレアのホームページを見る</button>
+  </div>
+
+  <button class="btn btn-sub" id="btn-retry">もう一度チェックする</button>
+</section>
+
+<footer>
+  きこえの家族チェック(簡易版)<br>
+  ソナレア補聴器 / かみむら耳鼻咽喉科(医療法人 優尚会)
+</footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ===== 設定 ===== */
+var FREQS = [250, 500, 1000, 2000, 4000, 8000];   // チャート表示順(低→高)
+var TEST_ORDER = [1000, 2000, 4000, 8000, 500, 250]; // 聴力検査の慣例:1000Hzから
+var RAMP_SEC = 10;
+var GAIN_START = 0.0006;
+var GAIN_END   = 0.5;
+var PULSE_ON = 0.35, PULSE_OFF = 0.25;
+var TH_GOOD = 4.0;
+var TH_MID  = 7.5;
+
+/* 質問票:ご家族が「ご本人の様子」について答える(よくある=2点 / ときどき=1点 / ほとんどない=0点) */
+var QUESTIONS = [
+  "会話のなかで、聞き返すことが増えていますか?",
+  "テレビの音量が、以前より大きくなっていますか?",
+  "数人での会話やにぎやかな場所で、会話についていけていない様子がありますか?",
+  "電話でのやりとりで、聞き取れていない様子がありますか?",
+  "うしろから呼びかけても、気づかないことがありますか?",
+  "病院や銀行などで名前を呼ばれて、聞きのがすことがありますか?",
+  "体温計の電子音やインターホンなど、高い音に気づかないことがありますか?",
+  "「加藤さん」と「佐藤さん」のような、言葉の聞きまちがいが増えていますか?"
+];
+/* 合計16点満点:0〜3 良好 / 4〜7 やや注意 / 8以上 相談推奨 */
+var Q_TH_MID = 4, Q_TH_NG = 8;
+
+/* ===== 状態 ===== */
+var ctx = null;
+var mode = "both";
+var steps = [];
+var stepIndex = 0;
+var results = [];
+var current = null;
+var volPlaying = null;
+var qIndex = 0;
+var qScores = [];
+
+/* ===== 画面切替 ===== */
+function show(id){
+  var scrs = document.querySelectorAll(".screen");
+  for(var i=0;i<scrs.length;i++){ scrs[i].classList.remove("active"); }
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+/* ===== AudioContext ===== */
+function getCtx(){
+  if(!ctx){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC();
+  }
+  if(ctx.state === "suspended"){ ctx.resume(); }
+  return ctx;
+}
+
+function buildTone(freq, pan, masterGainNode){
+  var c = getCtx();
+  var osc = c.createOscillator();
+  osc.type = "sine";
+  osc.frequency.value = freq;
+
+  var pulse = c.createGain();
+  pulse.gain.value = 0;
+
+  osc.connect(pulse);
+  pulse.connect(masterGainNode);
+
+  if(typeof c.createStereoPanner === "function" && pan !== 0){
+    var panner = c.createStereoPanner();
+    panner.pan.value = pan;
+    masterGainNode.connect(panner);
+    panner.connect(c.destination);
+  } else {
+    masterGainNode.connect(c.destination);
+  }
+  return { osc: osc, pulse: pulse };
+}
+
+function schedulePulses(pulseGain, startTime, duration){
+  var t = startTime;
+  var end = startTime + duration;
+  while(t < end){
+    pulseGain.gain.setValueAtTime(0, t);
+    pulseGain.gain.linearRampToValueAtTime(1, t + 0.02);
+    pulseGain.gain.setValueAtTime(1, t + PULSE_ON - 0.02);
+    pulseGain.gain.linearRampToValueAtTime(0, t + PULSE_ON);
+    t += PULSE_ON + PULSE_OFF;
+  }
+}
+
+/* ===== 音量調整用の音(1000Hz=真ん中の高さ) ===== */
+function toggleVolumeTone(){
+  var btn = document.getElementById("btn-vol-toggle");
+  var vis = document.getElementById("vol-visual");
+  if(volPlaying){
+    stopVolumeTone();
+    btn.textContent = "🔊 調整用の音を鳴らす";
+    vis.classList.remove("on");
+    return;
+  }
+  var c = getCtx();
+  var master = c.createGain();
+  master.gain.value = 0.15;
+  var tone = buildTone(1000, 0, master);
+  var now = c.currentTime + 0.05;
+  schedulePulses(tone.pulse, now, 60);
+  tone.osc.start(now);
+  tone.osc.stop(now + 60);
+  volPlaying = tone;
+  btn.textContent = "⏸ 音を止める";
+  vis.classList.add("on");
+  tone.osc.onended = function(){
+    if(volPlaying === tone){
+      volPlaying = null;
+      btn.textContent = "🔊 調整用の音を鳴らす";
+      vis.classList.remove("on");
+    }
+  };
+}
+function stopVolumeTone(){
+  if(volPlaying){
+    try{ volPlaying.osc.stop(); }catch(e){}
+    volPlaying = null;
+  }
+}
+
+/* ===== 音のチェック本体 ===== */
+function buildSteps(){
+  steps = [];
+  if(mode === "lr"){
+    for(var i=0;i<TEST_ORDER.length;i++){ steps.push({ear:"R", freq:TEST_ORDER[i]}); }
+    for(var j=0;j<TEST_ORDER.length;j++){ steps.push({ear:"L", freq:TEST_ORDER[j]}); }
+  } else {
+    for(var k=0;k<TEST_ORDER.length;k++){ steps.push({ear:"B", freq:TEST_ORDER[k]}); }
+  }
+  stepIndex = 0;
+  results = [];
+}
+
+function earLabel(ear){
+  return ear==="R" ? "右耳" : (ear==="L" ? "左耳" : "両耳");
+}
+
+function updateTestHeader(){
+  var step = steps[stepIndex];
+  var badge = document.getElementById("ear-badge");
+  badge.textContent = earLabel(step.ear);
+  badge.className = "ear-badge " + (step.ear==="R"?"ear-right":(step.ear==="L"?"ear-left":"ear-both"));
+  document.getElementById("step-label").textContent = (stepIndex+1) + " / " + steps.length;
+  document.getElementById("prog-bar").style.width = Math.round(stepIndex / steps.length * 100) + "%";
+}
+
+function runStep(){
+  if(stepIndex >= steps.length){
+    document.getElementById("prog-bar").style.width = "100%";
+    startQuestionnaire();
+    return;
+  }
+  updateTestHeader();
+
+  var step = steps[stepIndex];
+  var msg = document.getElementById("test-msg");
+  var btn = document.getElementById("btn-heard");
+  var btnNo = document.getElementById("btn-nothear");
+  var stage = document.getElementById("test-stage");
+
+  btn.disabled = true;
+  btnNo.disabled = true;
+  stage.classList.remove("playing");
+  msg.textContent = "つぎは" + earLabel(step.ear) + "のチェックです。まもなく音が始まります…";
+
+  setTimeout(function(){
+    var c = getCtx();
+    var master = c.createGain();
+    var now = c.currentTime + 0.1;
+    master.gain.setValueAtTime(GAIN_START, now);
+    master.gain.exponentialRampToValueAtTime(GAIN_END, now + RAMP_SEC);
+
+    var pan = step.ear==="R" ? 1 : (step.ear==="L" ? -1 : 0);
+    var tone = buildTone(step.freq, pan, master);
+    schedulePulses(tone.pulse, now, RAMP_SEC);
+    tone.osc.start(now);
+    tone.osc.stop(now + RAMP_SEC + 0.1);
+
+    current = { tone: tone, startAt: now, ended: false };
+    btn.disabled = false;
+    btnNo.disabled = false;
+    stage.classList.add("playing");
+    msg.textContent = "音が流れています。ご本人が合図(手を挙げるなど)をしたら、すぐに「聞こえた!」を押してください。";
+
+    tone.osc.onended = function(){
+      if(current && current.tone === tone && !current.ended){
+        current.ended = true;
+        recordResult(null);
+      }
+    };
+  }, 1500);
+}
+
+function stopCurrentTone(){
+  if(current && current.tone){
+    try{ current.tone.osc.onended = null; current.tone.osc.stop(); }catch(e){}
+  }
+}
+
+function onHeard(){
+  if(!current || current.ended){ return; }
+  current.ended = true;
+  var c = getCtx();
+  var elapsed = c.currentTime - current.startAt;
+  stopCurrentTone();
+  recordResult(elapsed);
+}
+
+function onNotHeard(){
+  if(!current || current.ended){ return; }
+  current.ended = true;
+  stopCurrentTone();
+  recordResult(null);
+}
+
+function recordResult(heardAt){
+  var step = steps[stepIndex];
+  results.push({ ear: step.ear, freq: step.freq, heardAt: heardAt });
+  current = null;
+
+  var btn = document.getElementById("btn-heard");
+  var btnNo = document.getElementById("btn-nothear");
+  var stage = document.getElementById("test-stage");
+  var msg = document.getElementById("test-msg");
+  btn.disabled = true;
+  btnNo.disabled = true;
+  stage.classList.remove("playing");
+  msg.textContent = "記録しました。つぎの音にうつります…";
+
+  stepIndex++;
+  setTimeout(runStep, 1400);
+}
+
+/* ===== 質問票 ===== */
+function startQuestionnaire(){
+  qIndex = 0;
+  qScores = [];
+  show("scr-quest");
+  renderQuestion();
+}
+function renderQuestion(){
+  document.getElementById("q-number").textContent = "質問 " + (qIndex+1) + " / " + QUESTIONS.length;
+  document.getElementById("q-text").textContent = QUESTIONS[qIndex];
+  document.getElementById("q-prog-bar").style.width = Math.round(qIndex / QUESTIONS.length * 100) + "%";
+}
+function answerQuestion(score){
+  qScores.push(score);
+  qIndex++;
+  if(qIndex >= QUESTIONS.length){
+    document.getElementById("q-prog-bar").style.width = "100%";
+    finishAll();
+  } else {
+    renderQuestion();
+  }
+}
+
+/* ===== 判定 ===== */
+function levelOf(heardAt){
+  if(heardAt === null) return 2;
+  if(heardAt <= TH_GOOD) return 0;
+  if(heardAt <= TH_MID) return 1;
+  return 2;
+}
+
+function avgLevel(list){
+  if(list.length === 0) return 0;
+  var s = 0;
+  for(var i=0;i<list.length;i++){ s += levelOf(list[i].heardAt); }
+  return s / list.length;
+}
+
+function filterResults(ear, freqList){
+  var out = [];
+  for(var i=0;i<results.length;i++){
+    var r = results[i];
+    if(ear && r.ear !== ear) continue;
+    if(freqList && freqList.indexOf(r.freq) === -1) continue;
+    out.push(r);
+  }
+  return out;
+}
+
+/* 音のチェック:パターン分析 → コメント配列と重症度(0/1/2)を返す */
+function analyzeTone(){
+  var comments = [];
+  var severity = 0;
+
+  var lowAll  = avgLevel(filterResults(null, [250, 500]));
+  var highAll = avgLevel(filterResults(null, [4000, 8000]));
+  var allAvg  = avgLevel(results);
+  var maxLv = 0;
+  for(var i=0;i<results.length;i++){
+    var lv = levelOf(results[i].heardAt);
+    if(lv > maxLv) maxLv = lv;
+  }
+
+  /* 高音域の傾向 */
+  if(highAll - lowAll >= 0.75){
+    comments.push({cls:"", text:"低い音にくらべて、高い音(4000・8000Hz)が聞こえにくい傾向がみられました。年齢によるきこえの変化は、高い音から始まることが多いといわれています。"});
+    severity = Math.max(severity, highAll >= 1.5 ? 2 : 1);
+  }
+
+  /* 左右差(イヤホン使用時のみ) */
+  if(mode === "lr"){
+    var rAvg = avgLevel(filterResults("R", null));
+    var lAvg = avgLevel(filterResults("L", null));
+    var diff = Math.abs(rAvg - lAvg);
+    if(diff >= 0.6){
+      var worse = rAvg > lAvg ? "右耳" : "左耳";
+      comments.push({cls:"p-ng", text:"左右の耳で聞こえ方に差がみられました(" + worse + "のほうが聞こえにくい傾向)。左右差がある場合は、一度耳鼻咽喉科での検査をおすすめします。"});
+      severity = Math.max(severity, 2);
+    } else {
+      comments.push({cls:"p-ok", text:"左右の耳の聞こえ方に、大きな差はみられませんでした。"});
+    }
+  }
+
+  /* 聞こえなかった音 */
+  var notHeard = [];
+  for(var n=0;n<results.length;n++){
+    if(results[n].heardAt === null){
+      notHeard.push(earLabel(results[n].ear) + " " + results[n].freq + "Hz");
+    }
+  }
+  if(notHeard.length > 0){
+    comments.push({cls:"p-ng", text:"最後まで聞こえなかった音がありました(" + notHeard.join("、") + ")。端末やイヤホンの特性の影響もありますが、耳鼻咽喉科での検査をおすすめします。"});
+    severity = 2;
+  }
+
+  /* 全体の傾向 */
+  if(comments.length === 0 || (severity === 0 && maxLv === 0)){
+    comments.unshift({cls:"p-ok", text:"今回の設定では、どの高さの音も早い段階で聞き取れました。特定の高さだけ聞こえにくい、といった傾向はみられませんでした。"});
+  } else if(severity === 0 && allAvg >= 0.5){
+    comments.push({cls:"", text:"全体的に、音がある程度大きくなってから聞こえる傾向がありました。端末の音量設定の影響も大きい部分ですので、目安としてご覧ください。"});
+    severity = 1;
+  }
+
+  return { comments: comments, severity: severity };
+}
+
+/* 質問票:合計点 → 重症度(0/1/2)とコメント */
+function analyzeQuest(){
+  var total = 0;
+  for(var i=0;i<qScores.length;i++){ total += qScores[i]; }
+  var severity, comment;
+  if(total >= Q_TH_NG){
+    severity = 2;
+    comment = "日常生活のなかで、きこえにくさがうかがえる場面がかなり多いようです。ご家族が気づく変化は大切なサインです。耳鼻咽喉科での聴力検査をおすすめします。";
+  } else if(total >= Q_TH_MID){
+    severity = 1;
+    comment = "日常生活のなかで、きこえにくさがうかがえる場面がいくつかあるようです。気になることが続くようであれば、お気軽にご相談ください。";
+  } else {
+    severity = 0;
+    comment = "日常生活のなかでのきこえに、大きな困りごとは少ないようです。";
+  }
+  return { total: total, severity: severity, comment: comment };
+}
+
+/* ===== 結果表示 ===== */
+function finishAll(){
+  var tone = analyzeTone();
+  var quest = analyzeQuest();
+  var overall = Math.max(tone.severity, quest.severity);
+
+  var head = document.getElementById("res-headline");
+  var sub = document.getElementById("res-sub");
+  if(overall === 0){
+    head.textContent = "今回のチェックでは、良好でした";
+    head.className = "result-headline ok";
+    sub.textContent = "音のチェック・生活のチェックとも、現時点で大きな心配はなさそうです。きこえは少しずつ変化するので、年に1回程度のチェックがおすすめです。";
+  } else if(overall === 1){
+    head.textContent = "少し気になる点がありました";
+    head.className = "result-headline mid";
+    sub.textContent = "下の詳しい結果をご覧ください。気になることが続くようであれば、一度ご相談いただくと安心です。";
+  } else {
+    head.textContent = "耳鼻咽喉科への相談をおすすめします";
+    head.className = "result-headline ng";
+    sub.textContent = "下の詳しい結果をご覧ください。きこえの検査は短時間で受けられます。ご家族から受診をすすめてあげてください。";
+  }
+
+  /* パターンコメント */
+  var ul = document.getElementById("pattern-list");
+  var html = "";
+  for(var i=0;i<tone.comments.length;i++){
+    html += '<li class="'+tone.comments[i].cls+'">'+tone.comments[i].text+'</li>';
+  }
+  ul.innerHTML = html;
+
+  /* 質問票 */
+  document.getElementById("quest-score").innerHTML = '<b>' + quest.total + '</b> 点 / 16点満点';
+  document.getElementById("quest-comment").textContent = quest.comment;
+
+  drawChart();
+  show("scr-result");
+}
+
+/* ===== きこえマップ(SVG) ===== */
+function drawChart(){
+  var W = 560, H = 260;
+  var padL = 46, padR = 20, padT = 34, padB = 44;
+  var plotW = W - padL - padR, plotH = H - padT - padB;
+  var xs = {};
+  for(var i=0;i<FREQS.length;i++){
+    xs[FREQS[i]] = padL + plotW * (i / (FREQS.length - 1));
+  }
+  var ys = [padT + plotH*0.12, padT + plotH*0.5, padT + plotH*0.88];
+
+  var s = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="きこえマップ" xmlns="http://www.w3.org/2000/svg">';
+  s += '<rect x="0" y="0" width="'+W+'" height="'+H+'" rx="14" fill="#F7FBFA"/>';
+
+  var bandColors = ["#E4F2EC","#FBF1DC","#FAE4DF"];
+  var bandLabels = ["よく\n聞こえた","少し\n聞こえにくい","聞こえ\nにくい"];
+  var bandTop = [padT, padT+plotH/3, padT+plotH*2/3];
+  for(var b=0;b<3;b++){
+    s += '<rect x="'+padL+'" y="'+bandTop[b]+'" width="'+plotW+'" height="'+(plotH/3)+'" fill="'+bandColors[b]+'"/>';
+    var lines = bandLabels[b].split("\n");
+    for(var li=0;li<lines.length;li++){
+      s += '<text x="'+(padL-6)+'" y="'+(bandTop[b]+plotH/6 - (lines.length-1)*6 + li*13)+'" text-anchor="end" font-size="10.5" fill="#5A7370">'+lines[li]+'</text>';
+    }
+  }
+
+  for(var f=0;f<FREQS.length;f++){
+    var x = xs[FREQS[f]];
+    s += '<line x1="'+x+'" y1="'+padT+'" x2="'+x+'" y2="'+(padT+plotH)+'" stroke="#D8E4E2" stroke-width="1"/>';
+    s += '<text x="'+x+'" y="'+(H-24)+'" text-anchor="middle" font-size="11" fill="#436562">'+FREQS[f]+'</text>';
+  }
+  s += '<text x="'+(padL+plotW/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10.5" fill="#7A908D">← 低い音 (Hz) 高い音 →</text>';
+
+  function pts(ear){
+    var out = [];
+    for(var i=0;i<results.length;i++){
+      if(results[i].ear === ear){
+        out.push({freq: results[i].freq, x: xs[results[i].freq], y: ys[levelOf(results[i].heardAt)]});
+      }
+    }
+    out.sort(function(a,b){ return a.freq - b.freq; });
+    return out;
+  }
+  function polyline(points, color, dash){
+    if(points.length < 2) return "";
+    var d = "";
+    for(var i=0;i<points.length;i++){ d += (i?" ":"") + points[i].x + "," + points[i].y; }
+    return '<polyline points="'+d+'" fill="none" stroke="'+color+'" stroke-width="2"'+(dash?' stroke-dasharray="5 4"':'')+' opacity=".7"/>';
+  }
+
+  var legend = document.getElementById("chart-legend");
+  if(mode === "lr"){
+    var pr = pts("R"), pl = pts("L");
+    s += polyline(pr, "#C94F43", false);
+    s += polyline(pl, "#3A6FB0", true);
+    for(var a=0;a<pr.length;a++){
+      s += '<circle cx="'+pr[a].x+'" cy="'+pr[a].y+'" r="8" fill="none" stroke="#C94F43" stroke-width="3"/>';
+    }
+    for(var c2=0;c2<pl.length;c2++){
+      var px = pl[c2].x, py = pl[c2].y;
+      s += '<line x1="'+(px-7)+'" y1="'+(py-7)+'" x2="'+(px+7)+'" y2="'+(py+7)+'" stroke="#3A6FB0" stroke-width="3"/>';
+      s += '<line x1="'+(px-7)+'" y1="'+(py+7)+'" x2="'+(px+7)+'" y2="'+(py-7)+'" stroke="#3A6FB0" stroke-width="3"/>';
+    }
+    legend.innerHTML = '<span><span class="dot-r">○</span> 右耳</span><span><span class="dot-l">×</span> 左耳</span>';
+  } else {
+    var pb = pts("B");
+    s += polyline(pb, "#1E6E6B", false);
+    for(var d2=0;d2<pb.length;d2++){
+      s += '<circle cx="'+pb[d2].x+'" cy="'+pb[d2].y+'" r="8" fill="#1E6E6B"/>';
+    }
+    legend.innerHTML = '<span><span class="dot-b">●</span> 両耳</span>';
+  }
+
+  s += '</svg>';
+  document.getElementById("chart-box").innerHTML = s;
+}
+
+/* ===== イベント ===== */
+document.getElementById("btn-start").addEventListener("click", function(){
+  getCtx();
+  show("scr-mode");
+});
+
+var modeBtns = document.querySelectorAll("#scr-mode .btn");
+for(var mi=0;mi<modeBtns.length;mi++){
+  modeBtns[mi].addEventListener("click", function(){
+    mode = this.getAttribute("data-mode");
+    show("scr-volume");
+  });
+}
+
+document.getElementById("btn-vol-toggle").addEventListener("click", toggleVolumeTone);
+
+document.getElementById("btn-vol-done").addEventListener("click", function(){
+  stopVolumeTone();
+  document.getElementById("vol-visual").classList.remove("on");
+  document.getElementById("btn-vol-toggle").textContent = "🔊 調整用の音を鳴らす";
+  show("scr-prep");
+});
+
+document.getElementById("btn-prep-done").addEventListener("click", function(){
+  buildSteps();
+  show("scr-test");
+  runStep();
+});
+
+document.getElementById("btn-heard").addEventListener("click", onHeard);
+document.getElementById("btn-nothear").addEventListener("click", onNotHeard);
+
+var qBtns = document.querySelectorAll("#scr-quest .q-answers .btn");
+for(var qi=0;qi<qBtns.length;qi++){
+  qBtns[qi].addEventListener("click", function(){
+    answerQuestion(parseInt(this.getAttribute("data-score"), 10));
+  });
+}
+
+document.getElementById("btn-retry").addEventListener("click", function(){
+  show("scr-home");
+});
+
+})();
+</script>
+</body>
+</html>
