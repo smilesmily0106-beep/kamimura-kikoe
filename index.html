@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>きこえの家族チェック | ソナレア補聴器</title>
+<title>きこえのセルフチェック | かみむら耳鼻咽喉科</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -55,6 +55,23 @@ h1{font-size:1.5rem;font-weight:900;color:var(--teal-deep);letter-spacing:.04em;
 .card p{margin-bottom:10px;}
 .small{font-size:.85rem;color:#5A7370;}
 
+/* モード選択カード */
+.mode-card{
+  width:100%;text-align:left;cursor:pointer;
+  background:var(--card);border:2.5px solid var(--line);border-radius:20px;
+  padding:18px 18px;margin-top:14px;
+  font-family:"Noto Sans JP",sans-serif;
+  transition:border-color .15s ease, transform .08s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.mode-card:active{transform:scale(.98);}
+.mode-card:focus-visible{outline:3px solid var(--amber);outline-offset:3px;}
+.mode-card .mc-title{
+  font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.2rem;color:var(--teal-deep);
+}
+.mode-card .mc-desc{font-size:.88rem;color:#5A7370;margin-top:4px;line-height:1.6;}
+.mode-card .mc-icon{font-size:1.6rem;margin-right:6px;vertical-align:-4px;}
+
 /* 役割の説明 */
 .roles{display:flex;gap:10px;margin:12px 0 4px;}
 .role{
@@ -99,6 +116,7 @@ h1{font-size:1.5rem;font-weight:900;color:var(--teal-deep);letter-spacing:.04em;
 }
 .btn:disabled{opacity:.45;cursor:default;box-shadow:none;}
 .btn:focus-visible{outline:3px solid var(--amber);outline-offset:3px;}
+.hidden{display:none !important;}
 
 /* 画面切り替え */
 .screen{display:none;}
@@ -139,7 +157,7 @@ h1{font-size:1.5rem;font-weight:900;color:var(--teal-deep);letter-spacing:.04em;
 }
 .step-label{font-size:.85rem;color:#5A7370;text-align:center;}
 
-/* テスト画面:波紋シグネチャ */
+/* テスト画面:波紋 */
 .test-stage{
   position:relative;
   display:flex;align-items:center;justify-content:center;
@@ -258,7 +276,6 @@ h1{font-size:1.5rem;font-weight:900;color:var(--teal-deep);letter-spacing:.04em;
 .cta h2{color:#fff;font-size:1.1rem;margin-bottom:8px;}
 .cta p{font-size:.92rem;}
 .cta .btn-amber{margin-top:14px;}
-.cta a{color:#FFE3AE;}
 footer{text-align:center;font-size:.75rem;color:#7A908D;margin-top:28px;line-height:1.9;}
 </style>
 </head>
@@ -266,15 +283,39 @@ footer{text-align:center;font-size:.75rem;color:#7A908D;margin-top:28px;line-hei
 <div class="wrap">
 
 <header>
-  <div class="brand">SONAREA × かみむら耳鼻咽喉科</div>
-  <h1>きこえの家族チェック</h1>
-  <div class="tagline">ご家族が操作して、大切な方のきこえを確認するチェックです</div>
+  <div class="brand">かみむら耳鼻咽喉科</div>
+  <h1>きこえのセルフチェック</h1>
+  <div class="tagline">おひとりでも、ご家族と一緒でも</div>
 </header>
 
-<!-- ===== 画面1:トップ ===== -->
+<!-- ===== 画面1:チェック方法の選択 ===== -->
 <section class="screen active" id="scr-home">
   <div class="card">
-    <h2>ご家族の手で、約7分でできる きこえのチェック</h2>
+    <h2>約5分でできる、きこえの簡単チェック</h2>
+    <p>「ピッピッ」という音を使った<strong>音のチェック(5つの高さ)</strong>と、ふだんの生活についての<strong>8つの質問</strong>で、きこえの傾向を確認します。</p>
+    <p style="margin-top:6px;">チェックのしかたを選んでください。</p>
+
+    <button class="mode-card" data-checkmode="solo">
+      <div class="mc-title"><span class="mc-icon">👤</span>自分でチェックする</div>
+      <div class="mc-desc">ご自身で音を聞いて、聞こえたらボタンを押します。</div>
+    </button>
+
+    <button class="mode-card" data-checkmode="family">
+      <div class="mc-title"><span class="mc-icon">👨‍👩‍👦</span>ご家族と一緒にチェックする</div>
+      <div class="mc-desc">聞こえに問題のないご家族がスマホを操作し、きこえが気になるご本人のきこえを確認します。ボタン操作がむずかしい方にもおすすめです。</div>
+    </button>
+
+    <p class="small" style="margin-top:14px;">静かな場所で行ってください。イヤホン・ヘッドホンがあると左右の耳を別々にチェックできます。スマホがマナーモード(消音)だと音が出ない場合があります。</p>
+    <div class="notice">
+      <strong>ご注意:</strong>このチェックは医療機器による聴力検査ではなく、結果はあくまで目安です。音のチェックは、お使いの端末・イヤホン・音量設定によって結果が変わります。きこえが気になる場合は、耳鼻咽喉科での検査をおすすめします。チェック結果がこの端末の外に送信・保存されることはありません。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 画面2:役割の確認(家族モードのみ) ===== -->
+<section class="screen" id="scr-family-intro">
+  <div class="card">
+    <h2>ご家族と一緒にチェックします</h2>
     <div class="roles">
       <div class="role">
         <div class="role-icon">📱</div>
@@ -287,20 +328,12 @@ footer{text-align:center;font-size:.75rem;color:#7A908D;margin-top:28px;line-hei
         <div class="role-desc">きこえが気になるご本人。音が聞こえたら合図します</div>
       </div>
     </div>
-    <p style="margin-top:12px;">チェックは2つのステップからできています。</p>
-    <ul class="check-list">
-      <li><strong>音のチェック</strong>:小さな音からだんだん大きくなる「ピッピッ」という音を流します。ご本人が音に気づいて合図したら、ご家族がボタンを押します(250〜8000Hzの6つの高さ)</li>
-      <li><strong>生活のきこえチェック</strong>:ふだんのご本人の様子について、ご家族が8つの質問に答えます(ご本人と一緒に答えてもかまいません)</li>
-    </ul>
-    <p class="small" style="margin-top:8px;">静かな場所で行ってください。イヤホン・ヘッドホンがあると左右の耳を別々にチェックできます。スマホがマナーモード(消音)だと音が出ない場合があります。</p>
-    <div class="notice">
-      <strong>ご注意:</strong>このチェックは医療機器による聴力検査ではなく、結果はあくまで目安です。音のチェックは、お使いの端末・イヤホン・音量設定によって結果が変わります。きこえが気になる場合は、耳鼻咽喉科での検査をおすすめします。チェック結果がこの端末の外に送信・保存されることはありません。
-    </div>
-    <button class="btn btn-main" id="btn-start">チェックをはじめる</button>
+    <p class="small" style="margin-top:10px;">ここから先は、<strong>操作するご家族</strong>が画面を進めてください。</p>
+    <button class="btn btn-main" id="btn-family-intro-done">わかった。つぎへ</button>
   </div>
 </section>
 
-<!-- ===== 画面2:イヤホン選択 ===== -->
+<!-- ===== 画面3:イヤホン選択 ===== -->
 <section class="screen" id="scr-mode">
   <div class="card">
     <h2>イヤホン・ヘッドホンを使いますか?</h2>
@@ -310,26 +343,36 @@ footer{text-align:center;font-size:.75rem;color:#7A908D;margin-top:28px;line-hei
   </div>
 </section>
 
-<!-- ===== 画面3:音量調整(ご家族の耳で) ===== -->
+<!-- ===== 画面4:音量調整 ===== -->
 <section class="screen" id="scr-volume">
   <div class="card">
-    <h2>音量の調整(操作するご家族の耳で行います)</h2>
-    <p>まず、<strong>聞こえに問題のないご家族ご自身が</strong>、これから使うイヤホン(またはスピーカー)で音を聞いてください。真ん中の高さの音(1000Hz)が鳴ります。</p>
-    <p>端末の音量ボタンで、<strong>「小さめだけれど、はっきり聞こえる」</strong>くらいの大きさに調整してください。ご家族の耳が、このチェックの「基準」になります。</p>
+    <h2 id="vol-title">音量の調整</h2>
+    <div id="vol-text-solo">
+      <p>ボタンを押すと、真ん中の高さの音(1000Hz)で「ピッピッ」という音が鳴ります。端末の音量ボタンで、<strong>「小さめだけれど、はっきり聞こえる」</strong>くらいの大きさに調整してください。</p>
+    </div>
+    <div id="vol-text-family" class="hidden">
+      <p>まず、<strong>聞こえに問題のないご家族ご自身が</strong>、これから使うイヤホン(またはスピーカー)で音を聞いてください。真ん中の高さの音(1000Hz)が鳴ります。</p>
+      <p>端末の音量ボタンで、<strong>「小さめだけれど、はっきり聞こえる」</strong>くらいの大きさに調整してください。ご家族の耳が、このチェックの「基準」になります。</p>
+    </div>
     <div class="vol-visual" id="vol-visual">
       <div class="vol-bar"></div><div class="vol-bar"></div><div class="vol-bar"></div><div class="vol-bar"></div><div class="vol-bar"></div>
     </div>
     <button class="btn btn-sub" id="btn-vol-toggle">🔊 調整用の音を鳴らす</button>
-    <button class="btn btn-main" id="btn-vol-done">調整できた。準備にすすむ</button>
+    <button class="btn btn-main" id="btn-vol-done">調整できた。つぎへ</button>
     <p class="small" style="margin-top:10px;">※このあとチェックが終わるまで、端末の音量は変えないでください。</p>
   </div>
 </section>
 
-<!-- ===== 画面4:準備 ===== -->
+<!-- ===== 画面5:準備 ===== -->
 <section class="screen" id="scr-prep">
   <div class="card">
-    <h2>チェックを受ける方の準備</h2>
-    <ol class="num-list">
+    <h2 id="prep-title">チェックの前に</h2>
+    <ol class="num-list" id="prep-list-solo">
+      <li>イヤホンの場合はイヤホンをつけ、スピーカーの場合はそのままで大丈夫です</li>
+      <li>「ピッピッ」という音が、小さな音からだんだん大きくなっていきます</li>
+      <li>音が聞こえたら、<strong>すぐに「聞こえた!」ボタンを押してください</strong></li>
+    </ol>
+    <ol class="num-list hidden" id="prep-list-family">
       <li>イヤホンの場合:音量調整に使ったイヤホンを、<strong>ご本人につけてもらいます</strong>。スピーカーの場合:ご本人にスピーカーの正面(1メートルほど)に座ってもらいます</li>
       <li>ご本人にこう伝えてください:<strong>「ピッピッという音が聞こえたら、すぐに手を挙げて教えてね」</strong></li>
       <li>スマホの画面は<strong>ご本人に見せないでください</strong>(音が鳴るタイミングがわかってしまうため)</li>
@@ -339,13 +382,13 @@ footer{text-align:center;font-size:.75rem;color:#7A908D;margin-top:28px;line-hei
   </div>
 </section>
 
-<!-- ===== 画面5:音のチェック ===== -->
+<!-- ===== 画面6:音のチェック ===== -->
 <section class="screen" id="scr-test">
   <div class="card">
     <div class="test-info">
       <span class="ear-badge ear-both" id="ear-badge">両耳</span>
       <div class="progress"><div id="prog-bar"></div></div>
-      <div class="step-label" id="step-label">1 / 12</div>
+      <div class="step-label" id="step-label">1 / 10</div>
     </div>
     <div class="test-stage" id="test-stage">
       <div class="ripple-wrap">
@@ -358,11 +401,11 @@ footer{text-align:center;font-size:.75rem;color:#7A908D;margin-top:28px;line-hei
   </div>
 </section>
 
-<!-- ===== 画面6:質問票 ===== -->
+<!-- ===== 画面7:質問票 ===== -->
 <section class="screen" id="scr-quest">
   <div class="card">
     <h2 style="text-align:center;">生活のきこえチェック</h2>
-    <p class="small" style="text-align:center;">ふだんのご本人の様子を思い出しながら、ご家族が答えてください。ご本人と一緒に答えてもかまいません。</p>
+    <p class="small" style="text-align:center;" id="quest-intro">ふだんの生活を思い出しながら答えてください。</p>
     <div class="progress"><div id="q-prog-bar"></div></div>
     <div class="q-number" id="q-number">質問 1 / 8</div>
     <div class="q-text" id="q-text"></div>
@@ -374,7 +417,7 @@ footer{text-align:center;font-size:.75rem;color:#7A908D;margin-top:28px;line-hei
   </div>
 </section>
 
-<!-- ===== 画面7:結果 ===== -->
+<!-- ===== 画面8:結果 ===== -->
 <section class="screen" id="scr-result">
   <div class="card">
     <div class="result-headline" id="res-headline"></div>
@@ -393,21 +436,21 @@ footer{text-align:center;font-size:.75rem;color:#7A908D;margin-top:28px;line-hei
     <span class="section-tag">生活のきこえチェック</span>
     <div class="quest-score" id="quest-score"></div>
     <p id="quest-comment" style="font-size:.95rem;"></p>
-    <p class="small">※こちらはふだんの生活でのご様子にもとづくチェックで、端末や音量設定の影響を受けません。</p>
+    <p class="small" id="quest-note">※こちらはふだんの生活での実感にもとづくチェックで、端末や音量設定の影響を受けません。</p>
   </div>
 
   <div class="cta">
-    <h2>ご家族のきこえのこと、お気軽にご相談ください</h2>
-    <p>かみむら耳鼻咽喉科では正式な聴力検査を、ソナレア補聴器(大牟田市)では補聴器の無料相談・試聴を行っています。ご家族おそろいでのご来店も歓迎です。「まだ補聴器は早いかな?」という段階のご相談も大歓迎です。</p>
-    <button class="btn btn-amber" onclick="location.href='https://sonarea.jp'">ソナレアのホームページを見る</button>
+    <h2>きこえのこと、お気軽にご相談ください</h2>
+    <p>かみむら耳鼻咽喉科では、防音室での正式な聴力検査を行っています。きこえのことや補聴器のことなど、「まだ受診は早いかな?」という段階のご相談も大歓迎です。ご家族おそろいでのご来院も歓迎します。</p>
+    <button class="btn btn-amber" onclick="location.href='https://www.kamimura-ent.jp/'">かみむら耳鼻咽喉科のホームページを見る</button>
   </div>
 
   <button class="btn btn-sub" id="btn-retry">もう一度チェックする</button>
 </section>
 
 <footer>
-  きこえの家族チェック(簡易版)<br>
-  ソナレア補聴器 / かみむら耳鼻咽喉科(医療法人 優尚会)
+  きこえのセルフチェック(簡易版)<br>
+  かみむら耳鼻咽喉科(医療法人 優尚会)
 </footer>
 
 </div>
@@ -417,8 +460,8 @@ footer{text-align:center;font-size:.75rem;color:#7A908D;margin-top:28px;line-hei
 "use strict";
 
 /* ===== 設定 ===== */
-var FREQS = [250, 500, 1000, 2000, 4000, 8000];   // チャート表示順(低→高)
-var TEST_ORDER = [1000, 2000, 4000, 8000, 500, 250]; // 聴力検査の慣例:1000Hzから
+var FREQS = [500, 1000, 2000, 4000, 8000];        // チャート表示順(低→高)
+var TEST_ORDER = [1000, 2000, 4000, 8000, 500];    // 聴力検査の慣例:1000Hzから
 var RAMP_SEC = 10;
 var GAIN_START = 0.0006;
 var GAIN_END   = 0.5;
@@ -426,8 +469,18 @@ var PULSE_ON = 0.35, PULSE_OFF = 0.25;
 var TH_GOOD = 4.0;
 var TH_MID  = 7.5;
 
-/* 質問票:ご家族が「ご本人の様子」について答える(よくある=2点 / ときどき=1点 / ほとんどない=0点) */
-var QUESTIONS = [
+/* 質問票(よくある=2点 / ときどき=1点 / ほとんどない=0点) */
+var QUESTIONS_SOLO = [
+  "会話のなかで、聞き返すことが増えたと感じますか?",
+  "テレビの音量が大きいと、家族から言われることがありますか?",
+  "数人での会話や、にぎやかな場所での聞き取りがむずかしいと感じますか?",
+  "電話の相手の声が、聞き取りにくいことがありますか?",
+  "うしろから呼ばれたとき、気づかないことがありますか?",
+  "病院や銀行などで名前を呼ばれて、聞きのがしたことがありますか?",
+  "体温計の電子音や鳥の声など、高い音が聞こえにくいと感じますか?",
+  "「加藤さん」と「佐藤さん」のような、言葉の聞きまちがいが増えましたか?"
+];
+var QUESTIONS_FAMILY = [
   "会話のなかで、聞き返すことが増えていますか?",
   "テレビの音量が、以前より大きくなっていますか?",
   "数人での会話やにぎやかな場所で、会話についていけていない様子がありますか?",
@@ -442,7 +495,8 @@ var Q_TH_MID = 4, Q_TH_NG = 8;
 
 /* ===== 状態 ===== */
 var ctx = null;
-var mode = "both";
+var checkMode = "solo";   // "solo"(ひとり) or "family"(家族つきそい)
+var mode = "both";        // "lr"(イヤホン) or "both"(スピーカー)
 var steps = [];
 var stepIndex = 0;
 var results = [];
@@ -451,12 +505,32 @@ var volPlaying = null;
 var qIndex = 0;
 var qScores = [];
 
+function questions(){ return checkMode === "family" ? QUESTIONS_FAMILY : QUESTIONS_SOLO; }
+
 /* ===== 画面切替 ===== */
 function show(id){
   var scrs = document.querySelectorAll(".screen");
   for(var i=0;i<scrs.length;i++){ scrs[i].classList.remove("active"); }
   document.getElementById(id).classList.add("active");
   window.scrollTo(0,0);
+}
+
+/* モードに合わせて文言・表示を切り替え */
+function applyCheckMode(){
+  var isFam = (checkMode === "family");
+  document.getElementById("vol-text-solo").classList.toggle("hidden", isFam);
+  document.getElementById("vol-text-family").classList.toggle("hidden", !isFam);
+  document.getElementById("vol-title").textContent = isFam ? "音量の調整(操作するご家族の耳で行います)" : "音量の調整";
+  document.getElementById("prep-list-solo").classList.toggle("hidden", isFam);
+  document.getElementById("prep-list-family").classList.toggle("hidden", !isFam);
+  document.getElementById("prep-title").textContent = isFam ? "チェックを受ける方の準備" : "チェックの前に";
+  document.getElementById("btn-nothear").classList.toggle("hidden", !isFam);
+  document.getElementById("quest-intro").textContent = isFam
+    ? "ふだんのご本人の様子を思い出しながら、ご家族が答えてください。ご本人と一緒に答えてもかまいません。"
+    : "ふだんの生活を思い出しながら答えてください。";
+  document.getElementById("quest-note").textContent = isFam
+    ? "※こちらはふだんの生活でのご様子にもとづくチェックで、端末や音量設定の影響を受けません。"
+    : "※こちらはふだんの生活での実感にもとづくチェックで、端末や音量設定の影響を受けません。";
 }
 
 /* ===== AudioContext ===== */
@@ -602,7 +676,9 @@ function runStep(){
     btn.disabled = false;
     btnNo.disabled = false;
     stage.classList.add("playing");
-    msg.textContent = "音が流れています。ご本人が合図(手を挙げるなど)をしたら、すぐに「聞こえた!」を押してください。";
+    msg.textContent = (checkMode === "family")
+      ? "音が流れています。ご本人が合図(手を挙げるなど)をしたら、すぐに「聞こえた!」を押してください。"
+      : "音が流れています。聞こえたら、すぐに「聞こえた!」を押してください。";
 
     tone.osc.onended = function(){
       if(current && current.tone === tone && !current.ended){
@@ -661,14 +737,15 @@ function startQuestionnaire(){
   renderQuestion();
 }
 function renderQuestion(){
-  document.getElementById("q-number").textContent = "質問 " + (qIndex+1) + " / " + QUESTIONS.length;
-  document.getElementById("q-text").textContent = QUESTIONS[qIndex];
-  document.getElementById("q-prog-bar").style.width = Math.round(qIndex / QUESTIONS.length * 100) + "%";
+  var qs = questions();
+  document.getElementById("q-number").textContent = "質問 " + (qIndex+1) + " / " + qs.length;
+  document.getElementById("q-text").textContent = qs[qIndex];
+  document.getElementById("q-prog-bar").style.width = Math.round(qIndex / qs.length * 100) + "%";
 }
 function answerQuestion(score){
   qScores.push(score);
   qIndex++;
-  if(qIndex >= QUESTIONS.length){
+  if(qIndex >= questions().length){
     document.getElementById("q-prog-bar").style.width = "100%";
     finishAll();
   } else {
@@ -702,12 +779,12 @@ function filterResults(ear, freqList){
   return out;
 }
 
-/* 音のチェック:パターン分析 → コメント配列と重症度(0/1/2)を返す */
+/* 音のチェック:パターン分析 */
 function analyzeTone(){
   var comments = [];
   var severity = 0;
 
-  var lowAll  = avgLevel(filterResults(null, [250, 500]));
+  var lowAll  = avgLevel(filterResults(null, [500, 1000]));
   var highAll = avgLevel(filterResults(null, [4000, 8000]));
   var allAvg  = avgLevel(results);
   var maxLv = 0;
@@ -759,17 +836,22 @@ function analyzeTone(){
   return { comments: comments, severity: severity };
 }
 
-/* 質問票:合計点 → 重症度(0/1/2)とコメント */
+/* 質問票:合計点 → 重症度とコメント */
 function analyzeQuest(){
   var total = 0;
   for(var i=0;i<qScores.length;i++){ total += qScores[i]; }
+  var isFam = (checkMode === "family");
   var severity, comment;
   if(total >= Q_TH_NG){
     severity = 2;
-    comment = "日常生活のなかで、きこえにくさがうかがえる場面がかなり多いようです。ご家族が気づく変化は大切なサインです。耳鼻咽喉科での聴力検査をおすすめします。";
+    comment = isFam
+      ? "日常生活のなかで、きこえにくさがうかがえる場面がかなり多いようです。ご家族が気づく変化は大切なサインです。耳鼻咽喉科での聴力検査をおすすめします。"
+      : "日常生活のなかで、きこえにくさを感じる場面がかなり多いようです。生活のなかの実感は大切なサインです。耳鼻咽喉科での聴力検査をおすすめします。";
   } else if(total >= Q_TH_MID){
     severity = 1;
-    comment = "日常生活のなかで、きこえにくさがうかがえる場面がいくつかあるようです。気になることが続くようであれば、お気軽にご相談ください。";
+    comment = isFam
+      ? "日常生活のなかで、きこえにくさがうかがえる場面がいくつかあるようです。気になることが続くようであれば、お気軽にご相談ください。"
+      : "日常生活のなかで、きこえにくさを感じる場面がいくつかあるようです。気になることが続くようであれば、お気軽にご相談ください。";
   } else {
     severity = 0;
     comment = "日常生活のなかでのきこえに、大きな困りごとは少ないようです。";
@@ -782,6 +864,7 @@ function finishAll(){
   var tone = analyzeTone();
   var quest = analyzeQuest();
   var overall = Math.max(tone.severity, quest.severity);
+  var isFam = (checkMode === "family");
 
   var head = document.getElementById("res-headline");
   var sub = document.getElementById("res-sub");
@@ -796,10 +879,11 @@ function finishAll(){
   } else {
     head.textContent = "耳鼻咽喉科への相談をおすすめします";
     head.className = "result-headline ng";
-    sub.textContent = "下の詳しい結果をご覧ください。きこえの検査は短時間で受けられます。ご家族から受診をすすめてあげてください。";
+    sub.textContent = isFam
+      ? "下の詳しい結果をご覧ください。きこえの検査は短時間で受けられます。ご家族から受診をすすめてあげてください。"
+      : "下の詳しい結果をご覧ください。きこえの検査は短時間で受けられます。早めのご相談をおすすめします。";
   }
 
-  /* パターンコメント */
   var ul = document.getElementById("pattern-list");
   var html = "";
   for(var i=0;i<tone.comments.length;i++){
@@ -807,7 +891,6 @@ function finishAll(){
   }
   ul.innerHTML = html;
 
-  /* 質問票 */
   document.getElementById("quest-score").innerHTML = '<b>' + quest.total + '</b> 点 / 16点満点';
   document.getElementById("quest-comment").textContent = quest.comment;
 
@@ -817,7 +900,7 @@ function finishAll(){
 
 /* ===== きこえマップ(SVG) ===== */
 function drawChart(){
-  var W = 560, H = 260;
+  var W = 520, H = 260;
   var padL = 46, padR = 20, padT = 34, padB = 44;
   var plotW = W - padL - padR, plotH = H - padT - padB;
   var xs = {};
@@ -892,8 +975,21 @@ function drawChart(){
 }
 
 /* ===== イベント ===== */
-document.getElementById("btn-start").addEventListener("click", function(){
-  getCtx();
+var cmBtns = document.querySelectorAll(".mode-card");
+for(var ci=0;ci<cmBtns.length;ci++){
+  cmBtns[ci].addEventListener("click", function(){
+    getCtx(); // ユーザー操作でAudioContextを起こす
+    checkMode = this.getAttribute("data-checkmode");
+    applyCheckMode();
+    if(checkMode === "family"){
+      show("scr-family-intro");
+    } else {
+      show("scr-mode");
+    }
+  });
+}
+
+document.getElementById("btn-family-intro-done").addEventListener("click", function(){
   show("scr-mode");
 });
 
